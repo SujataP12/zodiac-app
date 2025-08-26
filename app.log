@@ -1,0 +1,47 @@
+ * Serving Flask app 'app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.29.133:5001
+Press CTRL+C to quit
+ * Restarting with watchdog (inotify)
+ * Debugger is active!
+ * Debugger PIN: 414-772-033
+127.0.0.1 - - [27/Jun/2025 13:06:27] "GET /health HTTP/1.1" 200 -
+192.168.29.133 - - [27/Jun/2025 13:06:34] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [27/Jun/2025 13:06:42] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [27/Jun/2025 13:06:50] "GET /api/detailed-personality/0 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Jun/2025 13:07:04] "POST /api/calculate HTTP/1.1" 200 -
+ * Detected change in '/home/sujata/zodiac_app/verify_app.py', reloading
+ * Detected change in '/home/sujata/zodiac_app/verify_app.py', reloading
+ * Detected change in '/home/sujata/zodiac_app/verify_app.py', reloading
+ * Restarting with watchdog (inotify)
+ * Debugger is active!
+ * Debugger PIN: 414-772-033
+127.0.0.1 - - [27/Jun/2025 13:07:42] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [27/Jun/2025 13:07:42] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [27/Jun/2025 13:07:42] "GET /api/detailed-personality/0 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Jun/2025 13:07:43] "POST /api/calculate HTTP/1.1" 200 -
+192.168.29.133 - - [27/Jun/2025 13:07:43] "GET /health HTTP/1.1" 200 -
+192.168.29.133 - - [27/Jun/2025 13:07:43] "GET / HTTP/1.1" 200 -
+192.168.29.133 - - [27/Jun/2025 13:07:43] "GET /api/detailed-personality/0 HTTP/1.1" 200 -
+192.168.29.133 - - [27/Jun/2025 13:07:45] "POST /api/calculate HTTP/1.1" 200 -
+127.0.0.1 - - [27/Jun/2025 13:13:56] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [27/Jun/2025 13:14:45] "POST /api/calculate HTTP/1.1" 200 -
+127.0.0.1 - - [27/Jun/2025 13:18:38] "POST /api/calculate HTTP/1.1" 200 -
+127.0.0.1 - - [27/Jun/2025 13:19:29] "POST /api/calculate HTTP/1.1" 200 -
+127.0.0.1 - - [27/Jun/2025 13:21:30] "POST /api/calculate HTTP/1.1" 200 -
+127.0.0.1 - - [27/Jun/2025 13:22:01] "GET / HTTP/1.1" 200 -
+192.168.29.133 - - [27/Jun/2025 13:27:50] "GET / HTTP/1.1" 200 -
+192.168.29.133 - - [27/Jun/2025 13:27:50] "GET /favicon.ico HTTP/1.1" 404 -
+192.168.29.133 - - [27/Jun/2025 13:28:41] "POST /api/calculate HTTP/1.1" 200 -
+192.168.29.133 - - [27/Jun/2025 13:29:32] "POST /api/calculate HTTP/1.1" 200 -
+192.168.29.133 - - [27/Jun/2025 13:30:01] "POST /api/calculate HTTP/1.1" 200 -
+192.168.29.133 - - [27/Jun/2025 13:30:18] "POST /api/calculate HTTP/1.1" 200 -
+192.168.29.133 - - [27/Jun/2025 13:34:04] "POST /api/calculate HTTP/1.1" 200 -
+192.168.29.133 - - [27/Jun/2025 13:36:05] "POST /api/calculate HTTP/1.1" 200 -
+192.168.29.133 - - [27/Jun/2025 13:36:20] "POST /api/calculate HTTP/1.1" 200 -
+192.168.29.133 - - [27/Jun/2025 13:37:15] "POST /api/calculate HTTP/1.1" 200 -
+192.168.29.133 - - [27/Jun/2025 13:38:34] "POST /api/calculate HTTP/1.1" 200 -
+192.168.29.133 - - [27/Jun/2025 13:40:39] "POST /api/calculate HTTP/1.1" 200 -

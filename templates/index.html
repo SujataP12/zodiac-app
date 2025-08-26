@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moon Sign Calculator - Vedic Astrology</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ffa500);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+        }
+
+        .form-section h2 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .calculate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results-section {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+            min-height: 400px;
+        }
+
+        .results-section h2 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #ff6b6b, #ffa500);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .result-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .result-card p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .personality-section {
+            margin-top: 20px;
+        }
+
+        .trait-category {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .trait-category h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .trait-list {
+            list-style: none;
+        }
+
+        .trait-list li {
+            padding: 5px 0;
+            color: #666;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .trait-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .negative-traits li:before {
+            content: "⚠";
+            color: #ffc107;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #f5c6cb;
+            margin-bottom: 20px;
+        }
+
+        .lucky-elements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .lucky-item {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .lucky-item h5 {
+            color: #1976d2;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .header p {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌙 Moon Sign Calculator</h1>
+            <p>Discover your Vedic Rashi using real astronomical calculations</p>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2>Enter Your Birth Details</h2>
+                <form id="zodiacForm">
+                    <div class="form-group">
+                        <label for="name">Name (that wakes you up from sleep):</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your popular name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="birth_date">Birth Date:</label>
+                        <input type="date" id="birth_date" name="birth_date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="birth_time">Birth Time:</label>
+                        <input type="time" id="birth_time" name="birth_time" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="birth_place">Birth Place:</label>
+                        <input type="text" id="birth_place" name="birth_place" required placeholder="City, State, Country">
+                    </div>
+
+                    <button type="submit" class="calculate-btn" id="calculateBtn">
+                        Calculate My Moon Sign
+                    </button>
+                </form>
+            </div>
+
+            <div class="results-section">
+                <h2>Your Zodiac Profile</h2>
+                <div id="results">
+                    <p style="text-align: center; color: #666; padding: 50px;">
+                        Enter your birth details to discover your moon sign and personality traits.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('zodiacForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            const resultsDiv = document.getElementById('results');
+            const calculateBtn = document.getElementById('calculateBtn');
+            
+            // Show loading state
+            calculateBtn.disabled = true;
+            calculateBtn.textContent = 'Calculating...';
+            resultsDiv.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Calculating your moon sign using real astronomical data...</p>
+                </div>
+            `;
+            
+            try {
+                const response = await fetch('/api/calculate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    displayResults(result);
+                } else {
+                    throw new Error(result.error || 'Calculation failed');
+                }
+                
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="error">
+                        <strong>Error:</strong> ${error.message}
+                    </div>
+                `;
+            } finally {
+                calculateBtn.disabled = false;
+                calculateBtn.textContent = 'Calculate My Moon Sign';
+            }
+        });
+        
+        function displayResults(result) {
+            const resultsDiv = document.getElementById('results');
+            const personality = result.personality;
+            
+            // Build the enhanced results display
+            let resultsHTML = `
+                <div class="result-card">
+                    <h3>🌙 ${result.name}</h3>
+                    <p><strong>Your Moon Sign:</strong> ${result.rashi.name}</p>
+                    <p><strong>Nakshatra:</strong> ${result.nakshatra.name} (Pada ${result.nakshatra.pada})</p>
+                </div>
+                
+                <div class="personality-section">
+                    <div class="trait-category">
+                        <h4>🌟 Overview</h4>
+                        <p>${personality.personality_overview}</p>
+                        <p><strong>Element:</strong> ${personality.element} | <strong>Ruling Planet:</strong> ${personality.ruling_planet}</p>
+                    </div>`;
+
+            // Add detailed personality if available
+            if (personality.detailed_personality && personality.detailed_personality.core_traits) {
+                resultsHTML += `
+                    <div class="trait-category">
+                        <h4>🧠 Detailed Personality Analysis</h4>
+                        <p><strong>Core Traits:</strong> ${personality.detailed_personality.core_traits}</p>
+                        <p><strong>Emotional Nature:</strong> ${personality.detailed_personality.emotional_nature}</p>
+                        <p><strong>Mental Characteristics:</strong> ${personality.detailed_personality.mental_characteristics}</p>
+                    </div>`;
+            }
+
+            // Show strengths (enhanced or basic positive traits)
+            const strengths = personality.strengths || personality.positive_traits || [];
+            if (strengths.length > 0) {
+                resultsHTML += `
+                    <div class="trait-category">
+                        <h4>💪 Your Strengths</h4>
+                        <ul class="trait-list">
+                            ${strengths.slice(0, 8).map(trait => `<li>${trait}</li>`).join('')}
+                        </ul>
+                    </div>`;
+            }
+
+            // Show weaknesses (enhanced or basic negative traits)
+            const weaknesses = personality.weaknesses || personality.negative_traits || [];
+            if (weaknesses.length > 0) {
+                resultsHTML += `
+                    <div class="trait-category">
+                        <h4>⚠️ Areas for Growth</h4>
+                        <ul class="trait-list negative-traits">
+                            ${weaknesses.slice(0, 7).map(trait => `<li>${trait}</li>`).join('')}
+                        </ul>
+                    </div>`;
+            }
+
+            // Enhanced Career Profile
+            if (personality.career_profile && personality.career_profile.ideal_work_environment) {
+                resultsHTML += `
+                    <div class="trait-category">
+                        <h4>💼 Career Profile</h4>
+                        <p><strong>Ideal Work Environment:</strong> ${personality.career_profile.ideal_work_environment}</p>
+                        <p><strong>Leadership Style:</strong> ${personality.career_profile.leadership_style}</p>
+                        <p><strong>Work Preferences:</strong> ${personality.career_profile.work_preferences}</p>
+                    </div>`;
+
+                // Show career paths if available
+                if (personality.career_profile.career_paths) {
+                    resultsHTML += `<div class="trait-category"><h4>🎯 Career Paths</h4>`;
+                    Object.entries(personality.career_profile.career_paths).forEach(([category, jobs]) => {
+                        resultsHTML += `
+                            <div style="margin-bottom: 15px;">
+                                <strong>${category.replace(/_/g, ' ').toUpperCase()}:</strong>
+                                <ul class="trait-list">
+                                    ${jobs.slice(0, 5).map(job => `<li>${job}</li>`).join('')}
+                                </ul>
+                            </div>`;
+                    });
+                    resultsHTML += `</div>`;
+                }
+            } else {
+                // Fallback to basic career inclinations
+                const careers = personality.career_inclinations || [];
+                if (careers.length > 0) {
+                    resultsHTML += `
+                        <div class="trait-category">
+                            <h4>💼 Career Inclinations</h4>
+                            <ul class="trait-list">
+                                ${careers.slice(0, 6).map(career => `<li>${career}</li>`).join('')}
+                            </ul>
+                        </div>`;
+                }
+            }
+
+            // Enhanced Relationships
+            if (personality.enhanced_relationships && personality.enhanced_relationships.with_family) {
+                resultsHTML += `
+                    <div class="trait-category">
+                        <h4>👨‍👩‍👧‍👦 Family Relationships</h4>
+                        <p><strong>As Parent:</strong> ${personality.enhanced_relationships.with_family.as_parent}</p>
+                        <p><strong>As Child:</strong> ${personality.enhanced_relationships.with_family.as_child}</p>
+                        <p><strong>As Sibling:</strong> ${personality.enhanced_relationships.with_family.as_sibling}</p>
+                    </div>
+                    
+                    <div class="trait-category">
+                        <h4>👫 Friendships</h4>
+                        <p><strong>Friendship Style:</strong> ${personality.enhanced_relationships.with_friends.friendship_style}</p>
+                        <p><strong>Social Behavior:</strong> ${personality.enhanced_relationships.with_friends.social_behavior}</p>
+                        <p><strong>Potential Issues:</strong> ${personality.enhanced_relationships.with_friends.potential_issues}</p>
+                    </div>
+                    
+                    <div class="trait-category">
+                        <h4>💕 Romantic Relationships</h4>
+                        <p><strong>As Partner:</strong> ${personality.enhanced_relationships.romantic_relationships.as_partner}</p>
+                        <p><strong>Love Language:</strong> ${personality.enhanced_relationships.romantic_relationships.love_language}</p>
+                        <p><strong>Relationship Needs:</strong> ${personality.enhanced_relationships.romantic_relationships.relationship_needs}</p>
+                    </div>`;
+            } else if (personality.relationships) {
+                // Fallback to basic relationships
+                resultsHTML += `
+                    <div class="trait-category">
+                        <h4>💕 Relationships</h4>
+                        <p><strong>As Partner:</strong> ${personality.relationships.as_partner || 'N/A'}</p>
+                        <p><strong>As Friend:</strong> ${personality.relationships.as_friend || 'N/A'}</p>
+                        <p><strong>As Parent:</strong> ${personality.relationships.as_parent || 'N/A'}</p>
+                    </div>`;
+            }
+
+            // Enhanced Compatibility
+            if (personality.enhanced_compatibility && personality.enhanced_compatibility.love_matches) {
+                resultsHTML += `
+                    <div class="trait-category">
+                        <h4>💖 Love Compatibility</h4>`;
+                
+                if (personality.enhanced_compatibility.love_matches.excellent) {
+                    resultsHTML += `<p><strong>Excellent Matches:</strong></p><ul class="trait-list">`;
+                    personality.enhanced_compatibility.love_matches.excellent.forEach(match => {
+                        resultsHTML += `<li><strong>${match.sign}:</strong> ${match.reason}</li>`;
+                    });
+                    resultsHTML += `</ul>`;
+                }
+                
+                if (personality.enhanced_compatibility.love_matches.very_good) {
+                    resultsHTML += `<p><strong>Very Good Matches:</strong></p><ul class="trait-list">`;
+                    personality.enhanced_compatibility.love_matches.very_good.forEach(match => {
+                        resultsHTML += `<li><strong>${match.sign}:</strong> ${match.reason}</li>`;
+                    });
+                    resultsHTML += `</ul>`;
+                }
+                
+                resultsHTML += `</div>`;
+
+                // Friendship Compatibility
+                if (personality.enhanced_compatibility.friendship_matches) {
+                    resultsHTML += `
+                        <div class="trait-category">
+                            <h4>👫 Friendship Compatibility</h4>`;
+                    
+                    if (personality.enhanced_compatibility.friendship_matches.best_friends) {
+                        resultsHTML += `<p><strong>Best Friends:</strong></p><ul class="trait-list">`;
+                        personality.enhanced_compatibility.friendship_matches.best_friends.forEach(match => {
+                            resultsHTML += `<li><strong>${match.sign}:</strong> ${match.reason}</li>`;
+                        });
+                        resultsHTML += `</ul>`;
+                    }
+                    
+                    resultsHTML += `</div>`;
+                }
+            }
+
+            // Lucky Elements
+            if (personality.lucky_elements) {
+                resultsHTML += `
+                    <div class="trait-category">
+                        <h4>🍀 Lucky Elements</h4>
+                        <div class="lucky-elements">
+                            <div class="lucky-item">
+                                <h5>Colors</h5>
+                                <p>${personality.lucky_elements.colors.join(', ')}</p>
+                            </div>
+                            <div class="lucky-item">
+                                <h5>Numbers</h5>
+                                <p>${personality.lucky_elements.numbers.join(', ')}</p>
+                            </div>
+                            <div class="lucky-item">
+                                <h5>Days</h5>
+                                <p>${personality.lucky_elements.days.join(', ')}</p>
+                            </div>
+                            <div class="lucky-item">
+                                <h5>Gemstones</h5>
+                                <p>${personality.lucky_elements.gemstones.join(', ')}</p>
+                            </div>
+                        </div>
+                    </div>`;
+            }
+
+            resultsHTML += `</div>`;
+            resultsDiv.innerHTML = resultsHTML;
+        }
+    </script>
+</body>
+</html>
